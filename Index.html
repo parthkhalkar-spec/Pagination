@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Bootstrap Jumbotron</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js">
+        </script>
+        </head>
+        <body>
+               <h2>My Football Team</h2>
+
+    <div id="team-list"></div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="move(-1)">Back</button>
+        <span id="pageIdx">Page 1</span>
+        <button id="nextBtn" onclick="move(1)">Next</button>
+    </div>
+
+    <script>
+        // 1. Your Data
+        const players = ["1. Courtois (90)", "2. Maldini (84)", "3. Van Dijk (89)", "4. Dias (89)", "5. Davies (83)", "6. Rodri (89)", "7. De Bruyne (91)", "8. Bellingham (86)", "9. Messi🐐 (90)", "10. CR7🐐 (91)", "11. Mbappe (91)"];
+        
+        let currentPage = 0;
+        const perPage = 4; // Number of players to show at once
+
+        // 2. The Logic to show players
+        function show() {
+            const list = document.getElementById("team-list");
+            const start = currentPage * perPage;
+            
+            // Get the slice of players and turn them into HTML
+            const displayItems = players.slice(start, start + perPage);
+            list.innerHTML = displayItems.map(p => `<div class="player-item">${p}</div>`).join("");
+
+            // Update page text and disable buttons at ends
+            document.getElementById("pageIdx").innerText = `Page ${currentPage + 1}`;
+            document.getElementById("prevBtn").disabled = currentPage === 0;
+            document.getElementById("nextBtn").disabled = start + perPage >= players.length;
+        }
+
+        // 3. Function to change pages
+        function move(direction) {
+            currentPage += direction;
+            show();
+        }
+
+        // Run on load
+        show();
+    </script>
+
+</body>
+</html>
